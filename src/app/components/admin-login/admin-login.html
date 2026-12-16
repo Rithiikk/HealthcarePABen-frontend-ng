@@ -1,0 +1,81 @@
+
+<div class="page-container">
+
+  <div class="login-card">
+
+    <div class="logo">
+      <img src="images.png" alt="PAHub Logo">
+    </div>
+
+    <h3>Admin Login</h3>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+      <label>Username / Email</label>
+
+      <input
+        type="text"
+        formControlName="username"
+        placeholder="Enter your username or email"
+      />
+
+      @if (loginForm.controls.username.touched &&
+           loginForm.controls.username.hasError('required')) {
+        <small class="error">
+          Username or email is required.
+        </small>
+      }
+
+      <label>Password</label>
+
+      <div class="password-field">
+
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+
+        <button
+          type="button"
+          class="toggle-password"
+          (click)="showPassword = !showPassword">
+
+          {{ showPassword ? 'Hide' : 'Show' }}
+
+        </button>
+
+      </div>
+
+      @if (loginForm.controls.password.touched &&
+           loginForm.controls.password.hasError('required')) {
+        <small class="error">
+          Password is required.
+        </small>
+      }
+
+      <div class="forgot-link">
+        <a (click)="openForgotPassword()">Forgot Password?</a>
+      </div>
+
+      @if (errorMessage) {
+        <p class="error message">
+          {{ errorMessage }}
+        </p>
+      }
+
+      @if (successMessage) {
+        <p class="success-message">
+          {{ successMessage }}
+        </p>
+      }
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

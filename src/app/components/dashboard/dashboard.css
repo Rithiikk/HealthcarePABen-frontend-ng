@@ -1,0 +1,16 @@
+.dashboard-container{
+    text-align: center;
+    
+}
+h2 {
+  color: #2563eb;
+}
+
+p {
+  color: #555;
+}
+
+button {
+  padding: 8px 15px;
+  cursor: pointer;
+}
