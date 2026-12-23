@@ -23,7 +23,7 @@ export interface AuthResponse {
 export class AuthService {
   private http = inject(HttpClient);
 
- private apiUrl = 'https://localhost:7090/api/auth';
+ private apiUrl = 'https://localhost:7197/api/auth';
 
   // Admin Login
   login(data: { username: string; password: string }): Observable<AuthResponse> {
