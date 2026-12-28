@@ -32,7 +32,7 @@ export class AdminLogin {
   successMessage = '';
 
   loginForm = this.fb.nonNullable.group({
-    username: ['', Validators.required],
+    loginId: ['', Validators.required],
     password: ['', Validators.required]
   });
 
@@ -93,7 +93,7 @@ export class AdminLogin {
           } else {
 
             this.errorMessage =
-              response.message || 'Invalid username or password.';
+              response.message || 'Invalid Login ID or password.';
 
             alert(this.errorMessage);
           }

@@ -1,3 +1,4 @@
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -5,15 +6,10 @@ import { Observable } from 'rxjs';
 // API Response Interface
 export interface AuthResponse {
   success: boolean;
-
   message?: string;
-
   accessToken?: string;
-
   refreshToken?: string;
-
   accessTokenExpiry?: string;
-
   resetToken?: string;
 }
 
@@ -23,21 +19,27 @@ export interface AuthResponse {
 export class AuthService {
   private http = inject(HttpClient);
 
- private apiUrl = 'https://localhost:7197/api/auth';
+  private apiUrl = 'https://localhost:7197/api/auth';
 
-  // Admin Login
-  login(data: { username: string; password: string }): Observable<AuthResponse> {
+  // Admin Login using LoginId and Password
+  login(data: { loginId: string; password: string }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, data);
   }
 
   // Forgot Password - Send OTP
   sendOtp(email: string): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/forgot-password`, { email });
+    return this.http.post<AuthResponse>(
+      `${this.apiUrl}/forgot-password`,
+      { email }
+    );
   }
 
   // Verify OTP
   verifyOtp(data: { email: string; otp: string }): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/verify-otp`, data);
+    return this.http.post<AuthResponse>(
+      `${this.apiUrl}/verify-otp`,
+      data
+    );
   }
 
   // Reset Password
@@ -47,6 +49,9 @@ export class AuthService {
     newPassword: string;
     confirmPassword: string;
   }): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/reset-password`, data);
+    return this.http.post<AuthResponse>(
+      `${this.apiUrl}/reset-password`,
+      data
+    );
   }
 }
