@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
-import { AuthService } from '../../services/auth';
+import { AuthService } from '../../../services/AdminServise/auth';
 
 @Component({
   selector: 'app-admin-login',

@@ -5,7 +5,7 @@ import { of, throwError } from 'rxjs';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 import { AdminLogin } from './admin-login';
-import { AuthService } from '../../services/auth';
+import { AuthService } from '../../../services/AdminServise/auth';
 
 describe('AdminLogin', () => {
   let component: AdminLogin;

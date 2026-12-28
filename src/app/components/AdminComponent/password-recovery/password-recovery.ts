@@ -8,7 +8,7 @@ import {
   ValidationErrors
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth';
+import { AuthService } from '../../../services/AdminServise/auth';
 
 type RecoveryScreen = 'forgot' | 'otp' | 'newPassword';
 
