@@ -1,0 +1,34 @@
+<div class="eoc-section">
+
+  <div class="section-header">
+    Create New Episode of Coverage (EOC)
+  </div>
+
+  <div class="section-content">
+
+    <p class="instruction">
+      To initiate a Prior Authorization request click on the appropriate Healthcare service:
+    </p>
+
+    <div class="service-options">
+
+      <label
+        class="service-option"
+        *ngFor="let service of healthcareServices">
+
+        <input
+          type="radio"
+          name="healthcareService"
+          [value]="service"
+          (change)="onServiceSelect(service)"
+        />
+
+        <span>{{ service }}</span>
+
+      </label>
+
+    </div>
+
+  </div>
+
+</div>

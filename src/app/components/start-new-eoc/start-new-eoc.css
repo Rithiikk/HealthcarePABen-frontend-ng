@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  width: 75%;
+  box-sizing: border-box;
+}
+
+.eoc-section {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c7d5e5;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.section-header {
+  background: #c4ddf8;
+  color: #401078;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 8px 12px;
+}
+
+.section-content {
+  padding: 15px;
+}
+
+.instruction {
+  color: #401078;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 14px;
+}
+
+.service-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.service-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #401078;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.service-option input {
+  accent-color: #55a9d8;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
