@@ -19,8 +19,17 @@ jobs:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           RUN: ${{ github.run_number }}
         run: |
-          # Replace with the 7 GitHub usernames, in rotation order
-          members=(Rithiikk pradeepZuci Yuvasri-Zuci bharathzuci jana-zuci Anandha-Kannan-Zuci Sudarsan-zuci)
+          # Seven members in alphabetical order
+          members=(
+            Anandha-Kannan-Zuci
+            bharathzuci
+            jana-zuci
+            pradeepZuci
+            Rithiikk
+            Sudarsan-zuci
+            Yuvasri-Zuci
+          )
+
           i=$(( (RUN - 1) % ${#members[@]} ))
           reviewer=${members[$i]}
 
@@ -28,6 +37,8 @@ jobs:
           if [ "${reviewer,,}" = "${AUTHOR,,}" ]; then
             reviewer=${members[$(( (i + 1) % ${#members[@]} ))]}
           fi
+
+          echo "Assigning reviewer: $reviewer"
 
           gh api "repos/$REPO/pulls/$PR/requested_reviewers" \
             -f "reviewers[]=$reviewer"
