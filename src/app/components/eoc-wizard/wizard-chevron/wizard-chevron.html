@@ -1,0 +1,17 @@
+
+<nav class="chevron-container" aria-label="EOC workflow stages">
+
+  @for (stage of stages; track stage; let i = $index) {
+
+    <div
+      class="chevron"
+      [class.active]="i === 0"
+      [attr.aria-current]="i === 0 ? 'step' : null">
+
+      <span>{{ stage }}</span>
+
+    </div>
+
+  }
+
+</nav>

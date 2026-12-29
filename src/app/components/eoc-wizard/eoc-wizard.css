@@ -1,0 +1,80 @@
+
+.workflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 5px;
+  gap: 6px;
+  background: #299bd5;
+}
+
+.wizard-navigation {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.wizard-meta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 3px 8px;
+  background: #f3f9fc;
+  color: #3189b9;
+  border-radius: 12px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.workflow-toggle {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 5px 9px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.workflow-toggle:hover,
+.workflow-toggle:focus,
+.workflow-toggle:active {
+  background: transparent;
+  color: #ffffff;
+  outline: none;
+  box-shadow: none;
+}
+
+.time-indicator {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #b7b7b7;
+  border: 1px solid #999;
+}
+
+.workflow-toggle:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .workflow-header {
+    flex-wrap: wrap;
+  }
+
+  .wizard-navigation {
+    flex-basis: 100%;
+  }
+
+  .wizard-meta {
+    margin-left: auto;
+  }
+}

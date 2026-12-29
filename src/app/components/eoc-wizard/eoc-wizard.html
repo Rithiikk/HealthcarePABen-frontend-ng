@@ -1,0 +1,61 @@
+
+<div class="eoc-wizard">
+
+  <!-- Workflow Header -->
+  <header class="workflow-header">
+
+    @if (isWorkflowHeaderVisible()) {
+
+      <div class="wizard-navigation">
+        <app-wizard-chevron></app-wizard-chevron>
+      </div>
+
+      <div class="wizard-meta">
+
+        <span>Source:</span>
+        <strong>{{ source ?? '' }}</strong>
+
+        <span>Urgent:</span>
+        <strong>
+          {{ urgent === null ? '' : urgent ? 'Yes' : 'No' }}
+        </strong>
+
+        <span>Time Left:</span>
+        <strong>{{ timeLeft ?? '' }}</strong>
+
+        <span class="time-indicator"></span>
+        <span>All Timestamps in ET</span>
+
+      </div>
+
+    }
+
+    <button
+      type="button"
+      class="workflow-toggle"
+      (click)="toggleWorkflowHeader()">
+
+      @if (isWorkflowHeaderVisible()) {
+        Close <span>×</span>
+      } @else {
+        <span>⌄</span> Show Workflow
+      }
+
+    </button>
+
+  </header>
+
+  <!-- EOC Status Bar: Always Visible -->
+  <section class="status-section">
+    <app-eoc-status-bar></app-eoc-status-bar>
+  </section>
+
+  <!-- QuickPA: Always Visible -->
+  <section class="quick-pa-section">
+    <app-quick-pa></app-quick-pa>
+  </section>
+
+  <main class="eoc-content">
+  </main>
+
+</div>

@@ -1,0 +1,26 @@
+<section class="quick-pa">
+
+  <button
+    type="button"
+    class="quick-pa-header"
+    (click)="toggleQuickPa()"
+    [attr.aria-expanded]="isExpanded()">
+
+    <span class="quick-pa-title">
+      <span class="quick-pa-icon">☷</span>
+      QuickPA
+    </span>
+
+    <span class="expand-icon">
+      {{ isExpanded() ? '▼' : '▲' }}
+    </span>
+
+  </button>
+
+  @if (isExpanded()) {
+    <div class="quick-pa-content">
+      <!-- Future QuickPA content -->
+    </div>
+  }
+
+</section>

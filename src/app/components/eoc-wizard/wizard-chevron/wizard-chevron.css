@@ -1,0 +1,93 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.chevron-container {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  height: 32px;
+  overflow: hidden;
+  background: #299bd5;
+}
+
+.chevron {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0 17px 0 20px;
+  margin-left: -10px;
+  background: #299bd5;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  clip-path: polygon(
+    0 0,
+    calc(100% - 11px) 0,
+    100% 50%,
+    calc(100% - 11px) 100%,
+    0 100%,
+    11px 50%
+  );
+}
+
+.chevron:first-child {
+  width: 59px;
+  margin-left: 0;
+  padding: 0 12px 0 9px;
+
+  clip-path: polygon(
+    0 0,
+    calc(100% - 11px) 0,
+    100% 50%,
+    calc(100% - 11px) 100%,
+    0 100%
+  );
+}
+
+/* Width of each stage */
+.chevron:nth-child(2) { width: 61px; }
+.chevron:nth-child(3) { width: 70px; }
+.chevron:nth-child(4) { width: 91px; }
+.chevron:nth-child(5) { width: 85px; }
+.chevron:nth-child(6) { width: 77px; }
+.chevron:nth-child(7) { width: 99px; }
+
+/* Active EOC chevron */
+.chevron.active {
+  background: #299bd5;
+  color: #2586bd;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.chevron.active::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: #ffffff;
+
+  clip-path: polygon(
+    0 0,
+    calc(100% - 11px) 0,
+    100% 50%,
+    calc(100% - 11px) 100%,
+    0 100%
+  );
+}
+
+.chevron.active span {
+  position: relative;
+  z-index: 1;
+}
+
+.chevron span {
+  overflow: visible;
+}
