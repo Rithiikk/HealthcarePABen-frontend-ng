@@ -1,4 +1,3 @@
-
 :host {
   display: block;
   width: 100%;
@@ -7,11 +6,11 @@
 .chevron-container {
   display: flex;
   align-items: stretch;
-  width: max-content;
-  max-width: 100%;
+  width: 100%; /* Changed from max-content so the blue bar fills the full width */
   height: 32px;
   overflow: hidden;
-  background: #299bd5;
+  background: #2fa3e3;
+  border-radius: 4px;
 }
 
 .chevron {
@@ -20,74 +19,64 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  padding: 0 17px 0 20px;
-  margin-left: -10px;
-  background: #299bd5;
+  padding: 0 18px 0 14px;
+  background: #2fa3e3;
   color: #ffffff;
-  font-size: 9px;
-  font-weight: 500;
-  white-space: nowrap;
-
-  clip-path: polygon(
-    0 0,
-    calc(100% - 11px) 0,
-    100% 50%,
-    calc(100% - 11px) 100%,
-    0 100%,
-    11px 50%
-  );
-}
-
-.chevron:first-child {
-  width: 59px;
-  margin-left: 0;
-  padding: 0 12px 0 9px;
-
-  clip-path: polygon(
-    0 0,
-    calc(100% - 11px) 0,
-    100% 50%,
-    calc(100% - 11px) 100%,
-    0 100%
-  );
-}
-
-/* Width of each stage */
-.chevron:nth-child(2) { width: 61px; }
-.chevron:nth-child(3) { width: 70px; }
-.chevron:nth-child(4) { width: 91px; }
-.chevron:nth-child(5) { width: 85px; }
-.chevron:nth-child(6) { width: 77px; }
-.chevron:nth-child(7) { width: 99px; }
-
-/* Active EOC chevron */
-.chevron.active {
-  background: #299bd5;
-  color: #2586bd;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
   font-weight: 700;
-  z-index: 2;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
-.chevron.active::before {
+/* Chevron divider & filled arrow tip */
+.chevron::after {
   content: '';
   position: absolute;
-  inset: 1px;
+  right: -11px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  background: inherit; /* Inherits white when active, blue when inactive */
+  border-top: 1.5px solid #ffffff;
+  border-right: 1.5px solid #ffffff;
+  border-top-right-radius: 3px; /* Matches the slight curve at the arrow tip */
+  transform: translateY(-50%) rotate(45deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Stage widths (adjust if needed based on box-sizing: border-box) */
+.chevron:first-child { width: 85px; }
+.chevron:nth-child(2) { width: 85px; }
+.chevron:nth-child(3) { width: 92px; }
+.chevron:nth-child(4) { width: 112px; }
+.chevron:nth-child(5) { width: 108px; }
+.chevron:nth-child(6) { width: 100px; }
+.chevron:nth-child(7) { width: 120px; }
+
+/* Active stage styling */
+.chevron.active {
   background: #ffffff;
-
-  clip-path: polygon(
-    0 0,
-    calc(100% - 11px) 0,
-    100% 50%,
-    calc(100% - 11px) 100%,
-    0 100%
-  );
+  color: #5b8fb9;
+  z-index: 3; /* Keeps active white arrow above the next stage */
 }
 
-.chevron.active span {
-  position: relative;
-  z-index: 1;
+/* Keep the active stage's right border clean against the blue next stage */
+.chevron.active::after {
+  border-color: #ffffff;
 }
+
+/* Layering so each arrow overlaps the next stage cleanly */
+.chevron:nth-child(1) { z-index: 7; }
+.chevron:nth-child(2) { z-index: 6; }
+.chevron:nth-child(3) { z-index: 5; }
+.chevron:nth-child(4) { z-index: 4; }
+.chevron:nth-child(5) { z-index: 3; }
+.chevron:nth-child(6) { z-index: 2; }
+.chevron:nth-child(7) { z-index: 1; }
 
 .chevron span {
-  overflow: visible;
+  position: relative;
+  z-index: 10;
 }
