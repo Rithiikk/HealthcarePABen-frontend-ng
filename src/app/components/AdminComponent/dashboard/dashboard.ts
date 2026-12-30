@@ -13,10 +13,13 @@ export class Dashboard {
 
   private router = inject(Router);
 
-  logout(): void {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
+logout(): void {
+  localStorage.removeItem('accessToken');
+  localStorage.removeItem('refreshToken');
+  localStorage.removeItem('username');
+  localStorage.removeItem('role');
+  localStorage.removeItem('lastLoginAt');
 
-    this.router.navigate(['/login']);
-  }
+  this.router.navigate(['/login']);
+}
 }

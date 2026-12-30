@@ -63,6 +63,7 @@ export class AdminLogin {
 
           if (response.success && response.accessToken) {
 
+            // Store authentication tokens
             localStorage.setItem(
               'accessToken',
               response.accessToken
@@ -74,6 +75,22 @@ export class AdminLogin {
                 response.refreshToken
               );
             }
+
+            // Store admin details
+            localStorage.setItem(
+              'username',
+              response.username ?? ''
+            );
+
+            localStorage.setItem(
+              'role',
+              response.role ?? ''
+            );
+
+            localStorage.setItem(
+              'lastLoginAt',
+              response.lastLoginAt ?? ''
+            );
 
             this.successMessage = 'Login successful.';
 

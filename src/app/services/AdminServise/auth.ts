@@ -7,10 +7,16 @@ import { Observable } from 'rxjs';
 export interface AuthResponse {
   success: boolean;
   message?: string;
+
   accessToken?: string;
   refreshToken?: string;
   accessTokenExpiry?: string;
   resetToken?: string;
+
+  // Admin details
+  username?: string;
+  role?: string;
+  lastLoginAt?: string;
 }
 
 @Injectable({
@@ -22,8 +28,14 @@ export class AuthService {
   private apiUrl = 'https://localhost:7197/api/auth';
 
   // Admin Login using LoginId and Password
-  login(data: { loginId: string; password: string }): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, data);
+  login(data: {
+    loginId: string;
+    password: string;
+  }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(
+      `${this.apiUrl}/login`,
+      data
+    );
   }
 
   // Forgot Password - Send OTP
@@ -35,7 +47,10 @@ export class AuthService {
   }
 
   // Verify OTP
-  verifyOtp(data: { email: string; otp: string }): Observable<AuthResponse> {
+  verifyOtp(data: {
+    email: string;
+    otp: string;
+  }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(
       `${this.apiUrl}/verify-otp`,
       data
