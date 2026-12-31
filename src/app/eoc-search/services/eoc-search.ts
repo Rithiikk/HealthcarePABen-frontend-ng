@@ -17,8 +17,7 @@ export class EocSearchService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly baseUrl =
-    'https://192.168.250.120:7197/api/eoc';
+ private readonly baseUrl = 'https://localhost:7278/api/eoc';
 
   // 1. Search by EOC Number
   searchById(eocNumber: string): Observable<EocByIdResult> {
