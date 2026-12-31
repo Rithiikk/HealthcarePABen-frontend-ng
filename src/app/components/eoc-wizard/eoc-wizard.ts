@@ -1,9 +1,14 @@
 
 import { Component, signal } from '@angular/core';
 
-import { WizardChevron } from './wizard-chevron/wizard-chevron';
+import {
+  WizardChevron,
+  WizardStage
+} from './wizard-chevron/wizard-chevron';
+
 import { EocStatusBar } from './eoc-status-bar/eoc-status-bar';
 import { QuickPa } from './quick-pa/quick-pa';
+import { EocDetails } from '../../models/eoc.model';
 
 @Component({
   selector: 'app-eoc-wizard',
@@ -20,10 +25,14 @@ export class EocWizard {
 
   isWorkflowHeaderVisible = signal(true);
 
-  // Future API integration
-  source: string | null = null;
-  urgent: boolean | null = null;
-  timeLeft: string | null = null;
+  activeStage: WizardStage = 'EOC';
+
+  // API integration states
+  eocDetails = signal<EocDetails | null>(null);
+
+  isLoading = signal(false);
+
+  errorMessage = signal('');
 
   toggleWorkflowHeader(): void {
     this.isWorkflowHeaderVisible.update(

@@ -7,21 +7,23 @@
     @if (isWorkflowHeaderVisible()) {
 
       <div class="wizard-navigation">
-        <app-wizard-chevron></app-wizard-chevron>
+        <app-wizard-chevron
+        [activeStage]="activeStage">
+        </app-wizard-chevron>
       </div>
 
       <div class="wizard-meta">
 
         <span>Source:</span>
-        <strong>{{ source ?? '' }}</strong>
+        <strong>{{ eocDetails()?.source }}</strong>
 
         <span>Urgent:</span>
         <strong>
-          {{ urgent === null ? '' : urgent ? 'Yes' : 'No' }}
+          {{ eocDetails()?.urgent === null ? '' : eocDetails()!.urgent ? 'Yes' : 'No' }}
         </strong>
 
         <span>Time Left:</span>
-        <strong>{{ timeLeft ?? '' }}</strong>
+        <strong>{{ eocDetails()?.timeLeft ?? '' }}</strong>
 
         <span class="time-indicator"></span>
         <span>All Timestamps in ET</span>
@@ -47,7 +49,9 @@
 
   <!-- EOC Status Bar: Always Visible -->
   <section class="status-section">
-    <app-eoc-status-bar></app-eoc-status-bar>
+    <app-eoc-status-bar
+        [eocDetails]="eocDetails()">
+    </app-eoc-status-bar>
   </section>
 
   <!-- QuickPA: Always Visible -->

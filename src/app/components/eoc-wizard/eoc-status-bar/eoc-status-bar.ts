@@ -1,5 +1,6 @@
 
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { EocDetails } from '../../../models/eoc.model';
 
 @Component({
   selector: 'app-eoc-status-bar',
@@ -10,12 +11,16 @@ import { Component } from '@angular/core';
 })
 export class EocStatusBar {
 
-  readonly statusFields = [
-    { label: 'EOC ID', value: '' },
-    { label: 'Patient', value: '' },
-    { label: 'HCS', value: '' },
-    { label: 'Pharmacy', value: '' },
-    { label: 'Prescriber', value: '' }
-  ];
+  @Input() eocDetails: EocDetails | null = null;
+
+  get statusFields() {
+    return [
+      { label: 'EOC ID', value: this.eocDetails?.eocId ?? '' },
+      { label: 'Patient', value: this.eocDetails?.patient ?? '' },
+      { label: 'HCS', value: this.eocDetails?.hcs ?? '' },
+      { label: 'Pharmacy', value: this.eocDetails?.pharmacy ?? '' },
+      { label: 'Prescriber', value: this.eocDetails?.prescriber ?? '' }
+    ];
+  }
 
 }
