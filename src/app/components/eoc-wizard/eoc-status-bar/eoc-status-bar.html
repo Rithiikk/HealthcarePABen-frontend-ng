@@ -1,24 +1,47 @@
+<div class="status-bar-container">
+  <div class="status-bar">
 
-<div class="status-bar">
+    @for (section of sections; track section.id) {
+      <section class="status-section">
 
-  @for (field of statusFields; track field.label) {
+        <button
+          type="button"
+          class="section-header"
+          (click)="toggleSection(section.id)"
+          [attr.aria-expanded]="isExpanded(section.id)"
+        >
+          <span class="section-title">
+            <span class="status-indicator"></span>
+            <strong>{{ section.title }}</strong>
+          </span>
 
-    <div class="status-field">
+          <span class="dropdown-icon">
+            {{ isExpanded(section.id) ? '▲' : '▼' }}
+          </span>
+        </button>
 
-      <span class="status-indicator"></span>
+        @if (isExpanded(section.id)) {
+          <div class="section-content">
 
-      <div class="field-content">
-        <span class="field-label">{{ field.label }}:</span>
+            @for (field of section.fields; track field.key) {
+              <div class="status-field">
 
-        @if (field.value) {
-          <span class="field-value">{{ field.value }}</span>
+                <span class="field-label">
+                  {{ field.label }}:
+                </span>
+
+                <span class="field-value">
+                  {{ getValue(section.id, field.key) }}
+                </span>
+
+              </div>
+            }
+
+          </div>
         }
-      </div>
 
-      <span class="dropdown-icon">▼</span>
+      </section>
+    }
 
-    </div>
-
-  }
-
+  </div>
 </div>

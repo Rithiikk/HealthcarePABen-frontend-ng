@@ -9,6 +9,8 @@ import {
 import { EocStatusBar } from './eoc-status-bar/eoc-status-bar';
 import { QuickPa } from './quick-pa/quick-pa';
 import { EocDetails } from '../../models/eoc.model';
+import { EocSummaryResponse } from '../../models/eoc-summary.model';
+
 
 @Component({
   selector: 'app-eoc-wizard',
@@ -29,6 +31,8 @@ export class EocWizard {
 
   // API integration states
   eocDetails = signal<EocDetails | null>(null);
+
+  eocSummary = signal<EocSummaryResponse | null>(null);
 
   isLoading = signal(false);
 
