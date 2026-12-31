@@ -1,0 +1,371 @@
+/* ========================================
+   1. Host Component
+======================================== */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: #48227d;
+  background-color: #ffffff;
+}
+
+/* ========================================
+   2. Main Container
+======================================== */
+
+.home-container {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 5px;
+}
+
+/* ========================================
+   3. Top Header
+======================================== */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 5px 7px;
+  background-color: #ffffff;
+}
+
+/* ========================================
+   4. Application Logo
+======================================== */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 90px;
+}
+
+.brand-logo {
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 30px;
+  color: #43869c;
+}
+
+.brand-logo span {
+  color: #43869c;
+  font-weight: 400;
+}
+
+.environment-label {
+  width: 100%;
+  background-color: #00bd4b;
+  color: #ffffff;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 0;
+}
+
+/* ========================================
+   5. Navigation Container
+======================================== */
+
+.navigation {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* ========================================
+   6. Navigation Buttons
+======================================== */
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  flex: 1 0 auto;
+  min-height: 38px;
+  padding: 8px 12px;
+
+  border: 1px solid #dedbe5;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    to bottom,
+    #e8e5f0,
+    #f8f7fa
+  );
+
+  color: #48227d;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* ========================================
+   7. Navigation Icons
+======================================== */
+
+.nav-item .bi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 17px;
+  color: inherit;
+  line-height: 1;
+}
+
+/* ========================================
+   8. Navigation Hover State
+======================================== */
+
+.nav-item:hover {
+  background: linear-gradient(
+    to bottom,
+    #36a9e1,
+    #2995cf
+  );
+
+  border-color: #2995cf;
+  color: #ffffff;
+}
+
+/* ========================================
+   9. Active Navigation State
+======================================== */
+
+.nav-item.active {
+  background: linear-gradient(
+    to bottom,
+    #36a9e1,
+    #2995cf
+  );
+
+  border-color: #2995cf;
+  color: #ffffff;
+}
+
+.nav-item:hover .bi,
+.nav-item.active .bi {
+  color: #ffffff;
+}
+
+/* ========================================
+   10. Dropdown Icons
+======================================== */
+
+.nav-item .dropdown-icon {
+  font-size: 8px;
+  margin-left: -3px;
+}
+
+.dropdown-arrow {
+  width: 0;
+  height: 0;
+
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+
+/* ========================================
+   11. Keyboard Accessibility
+======================================== */
+
+.nav-item:focus-visible {
+  outline: 2px solid #48227d;
+  outline-offset: -3px;
+}
+
+/* ========================================
+   12. Session Bar
+======================================== */
+
+.session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  min-height: 34px;
+  padding: 4px 10px;
+
+  background-color: #f8ed90;
+  border: 1px solid #dfd27a;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   13. Page Title
+======================================== */
+
+.page-title {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: #48227d;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   14. User Session Information
+======================================== */
+
+.session-information {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  padding: 4px 10px;
+
+  background-color: #ffffff;
+  border: 1px solid #48227d;
+  border-radius: 20px;
+
+  font-size: 11px;
+  color: #48227d;
+
+  line-height: 1.4;
+}
+
+.session-information span {
+  white-space: nowrap;
+}
+
+.session-information strong {
+  font-weight: 600;
+}
+
+.separator {
+  color: #a39b87;
+}
+
+/* ========================================
+   15. Eastern Time Label
+======================================== */
+
+.timezone {
+  margin-left: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+   16. Dashboard Content
+======================================== */
+
+.dashboard-content {
+  width: 100%;
+  min-height: calc(100vh - 100px);
+
+  padding: 10px;
+
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+/* ========================================
+   17. Tablet Responsive Layout
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .top-header {
+    gap: 8px;
+  }
+
+  .nav-item {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .nav-item .bi {
+    font-size: 15px;
+  }
+
+  .nav-item .dropdown-icon {
+    font-size: 8px;
+  }
+
+  .session-information {
+    font-size: 10px;
+  }
+
+}
+
+/* ========================================
+   18. Mobile Responsive Layout
+======================================== */
+
+@media (max-width: 768px) {
+
+  .top-header {
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    width: 80px;
+  }
+
+  .navigation {
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .session-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .session-information {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  .session-information span {
+    white-space: normal;
+  }
+
+  .timezone {
+    margin-left: 0;
+  }
+
+  .dashboard-content {
+    padding: 5px;
+  }
+
+}

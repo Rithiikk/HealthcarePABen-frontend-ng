@@ -1,0 +1,92 @@
+<div class="home-container">
+
+  <!-- Top Navigation -->
+  <header class="top-header">
+
+    <!-- Application Logo -->
+    <div class="brand">
+
+      <div class="brand-logo">
+        PA<span>Hub</span>
+      </div>
+
+      <div class="environment-label">
+        QA
+      </div>
+
+    </div>
+
+    <!-- Navigation Items -->
+    <nav class="navigation" aria-label="Main navigation">
+
+      @for (item of navigationItems; track item.label) {
+
+        <button
+          type="button"
+          class="nav-item"
+          [class.active]="activeNav() === item.label"
+          [attr.aria-pressed]="activeNav() === item.label"
+          (click)="selectNavigation(item.label)">
+
+          <i
+            [class]="'bi ' + item.icon"
+            aria-hidden="true">
+          </i>
+
+          <span>{{ item.label }}</span>
+
+          @if (item.dropdown) {
+
+            <i
+              class="bi bi-caret-down-fill dropdown-icon"
+              aria-hidden="true">
+            </i>
+
+          }
+
+        </button>
+
+      }
+
+    </nav>
+
+  </header>
+
+  <!-- EOC Title and Session Information -->
+  <section class="session-bar">
+
+    <h1 class="page-title">
+      Episodes of Coverage (EOC)
+    </h1>
+
+    <div class="session-information">
+
+      <span>
+        Welcome:
+        <strong>{{ username() }}</strong>
+      </span>
+
+      <span>
+        Your assigned role is:
+        <strong>{{ assignedRole() }}</strong>,
+      </span>
+
+      <span>
+        Last Login Date and Time:
+        <strong>{{ lastLogin() }}</strong>
+      </span>
+
+      <span class="timezone">
+        All Timestamps in ET
+      </span>
+
+    </div>
+
+  </section>
+
+  <!-- Other backlog components -->
+  <main class="dashboard-content">
+
+  </main>
+
+</div>
