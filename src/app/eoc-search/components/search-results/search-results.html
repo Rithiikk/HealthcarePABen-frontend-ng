@@ -1,0 +1,140 @@
+<!-- EOC Number -->
+@if (searchType === 'eoc-id' && eocDetails) {
+  <mat-card class="result-card">
+    <mat-card-header>
+      <mat-card-title>EOC Details (Click on EOC ID to complete the next step)</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="result-grid">
+        <div><strong>EOC Number:</strong> {{ eocDetails.eocNumber }}</div>
+        <div><strong>Patient:</strong> {{ eocDetails.patientName }}</div>
+        <div><strong>DOB:</strong> {{ eocDetails.dob || '--' }}</div>
+        <div><strong>Member ID:</strong> {{ eocDetails.memberId }}</div>
+        <div><strong>Phone:</strong> {{ eocDetails.phone || '--' }}</div>
+        <div><strong>Drug/Service:</strong> {{ eocDetails.drugServiceName || '--' }}</div>
+        <div><strong>Product:</strong> {{ eocDetails.productName || '--' }}</div>
+        <div><strong>Prescriber:</strong> {{ eocDetails.prescriber || '--' }}</div>
+        <div><strong>NPI:</strong> {{ eocDetails.npi || '--' }}</div>
+        <div><strong>Outcome:</strong> {{ eocDetails.outcome || '--' }}</div>
+        <div><strong>Outcome Path:</strong> {{ eocDetails.outcomePath || '--' }}</div>
+        <div><strong>Legal Entity:</strong> {{ eocDetails.legalEntity || '--' }}</div>
+        <div><strong>Current Event:</strong> {{ eocDetails.currentEvent || '--' }}</div>
+        <div><strong>Abort Reason:</strong> {{ eocDetails.abortReason || '--' }}</div>
+        <div><strong>Client:</strong> {{ eocDetails.client || '--' }}</div>
+        <div><strong>Group:</strong> {{ eocDetails.group || '--' }}</div>
+        <div><strong>Plan:</strong> {{ eocDetails.plan || '--' }}</div>
+        <div><strong>EOC Source:</strong> {{ eocDetails.eocSource || '--' }}</div>
+        <div><strong>App Source:</strong> {{ eocDetails.appSource || '--' }}</div>
+        <div><strong>Authorization Start Date:</strong> {{ eocDetails.authorizationStartDate || '--' }}</div>
+        <div><strong>Authorization End Date:</strong> {{ eocDetails.authorizationEndDate || '--' }}</div>
+        <div><strong>Event Start Date:</strong> {{ eocDetails.eventStartDate || '--' }}</div>
+        <div><strong>Event End Date:</strong> {{ eocDetails.eventEndDate || '--' }}</div>
+        <div><strong>Request Date:</strong> {{ eocDetails.requestDate || '--' }}</div>
+        <div><strong>Urgency:</strong> {{ eocDetails.urgency || '--' }}</div>
+        <div><strong>External Authorization ID:</strong> {{ eocDetails.externalAuthId || '--' }}</div>
+        <div><strong>Held By:</strong> {{ eocDetails.heldBy || '--' }}</div>
+        <div><strong>Benefit Type:</strong> {{ eocDetails.benefitType || '--' }}</div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+}
+
+<!-- Patient -->
+@if (searchType === 'patient') {
+  @for (item of results; track item.eocId) {
+    <mat-card class="result-card">
+      <mat-card-header>
+        <mat-card-title>Patient EOC Details</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="result-grid">
+          <div><strong>EOC ID:</strong> {{ item.eocId }}</div>
+          <div><strong>Patient:</strong> {{ item.patientName }}</div>
+          <div><strong>DOB:</strong> {{ item.dob ? (item.dob | date:'MM/dd/yyyy') : '--' }}</div>
+          <div><strong>Member ID:</strong> {{ item.memberId }}</div>
+          <div><strong>Drug/Service Name:</strong> {{ item.drugServiceName }}</div>
+          <div><strong>Product:</strong> {{ item.productName }}</div>
+          <div><strong>Prescriber:</strong> {{ item.prescriberName }}</div>
+          <div><strong>Start Date:</strong> {{ item.startDate ? (item.startDate | date:'MM/dd/yyyy') : '--' }}</div>
+          <div><strong>End Date:</strong> {{ item.endDate ? (item.endDate | date:'MM/dd/yyyy') : '--' }}</div>
+          <div><strong>MBI/HICN:</strong> {{ item.mbiHicn }}</div>
+          <div><strong>Client:</strong> {{ item.client }}</div>
+          <div><strong>Plan Code:</strong> {{ item.planCode }}</div>
+          <div><strong>Eligibility Status:</strong> {{ item.eligibilityStatus }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+}
+
+<!-- Client -->
+@if (searchType === 'client') {
+  @for (item of clientResults; track item.eocId) {
+    <mat-card class="result-card">
+      <mat-card-header>
+        <mat-card-title>EOC Details (Click on EOC ID to complete the next step)</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="result-grid">
+          <div><strong>EOC ID:</strong> {{ item.eocId }}</div>
+          <div><strong>Patient:</strong> {{ item.patientName }}</div>
+          <div><strong>DOB:</strong> {{ item.dob || '--' }}</div>
+          <div><strong>Member ID:</strong> {{ item.memberId }}</div>
+          <div><strong>Drug/Service:</strong> {{ item.drugServiceName || '--' }}</div>
+          <div><strong>Product:</strong> {{ item.productName || '--' }}</div>
+          <div><strong>Prescriber:</strong> {{ item.prescriberName || '--' }}</div>
+          <div><strong>Start Date:</strong> {{ item.startDate || '--' }}</div>
+          <div><strong>End Date:</strong> {{ item.endDate || '--' }}</div>
+          <div><strong>Event Type:</strong> {{ item.eventType || '--' }}</div>
+          <div><strong>Abort Reason:</strong> {{ item.abortReason || '--' }}</div>
+          <div><strong>Outcome:</strong> {{ item.outcome || '--' }}</div>
+          <div><strong>Outcome Path:</strong> {{ item.outcomePath || '--' }}</div>
+          <div><strong>MBI/HICN:</strong> {{ item.mbiHicn || '--' }}</div>
+          <div><strong>Client:</strong> {{ item.client || '--' }}</div>
+          <div><strong>Group Number:</strong> {{ item.groupNumber || '--' }}</div>
+          <div><strong>Plan Code:</strong> {{ item.planCode || '--' }}</div>
+          <div><strong>Plan Type:</strong> {{ item.planType || '--' }}</div>
+          <div><strong>Eligibility Status:</strong> {{ item.eligibilityStatus || '--' }}</div>
+          <div><strong>Eligibility Effective Date:</strong> {{ item.eligibilityEffectiveDate || '--' }}</div>
+          <div><strong>Eligibility Start Date:</strong> {{ item.eligibilityStartDate || '--' }}</div>
+          <div><strong>Eligibility End Date:</strong> {{ item.eligibilityEndDate || '--' }}</div>
+          <div><strong>Source:</strong> {{ item.source || '--' }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+}
+
+<!-- Prescriber -->
+@if (searchType === 'prescriber') {
+  @for (item of prescriberResults; track item.prescriberId) {
+    <mat-card class="result-card">
+      <mat-card-header>
+        <mat-card-title>Prescriber Details</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="result-grid">
+          <div><strong>Prescriber ID:</strong> {{ item.prescriberId }}</div>
+          <div><strong>DEA Number:</strong> {{ item.deaNumber || '--' }}</div>
+          <div><strong>NPI Number:</strong> {{ item.npiNumber || '--' }}</div>
+          <div><strong>State License ID:</strong> {{ item.stateLicenseId || '--' }}</div>
+          <div><strong>First Name:</strong> {{ item.firstName }}</div>
+          <div><strong>Last Name:</strong> {{ item.lastName }}</div>
+          <div><strong>Gender:</strong> {{ item.gender || '--' }}</div>
+          <div><strong>TIN:</strong> {{ item.tin || '--' }}</div>
+          <div><strong>Address:</strong> {{ item.address || '--' }}</div>
+          <div><strong>City:</strong> {{ item.city || '--' }}</div>
+          <div><strong>State:</strong> {{ item.state || '--' }}</div>
+          <div><strong>Zip:</strong> {{ item.zip || '--' }}</div>
+          <div><strong>Phone:</strong> {{ item.phoneNumber || '--' }}</div>
+          <div><strong>Fax:</strong> {{ item.faxNumber || '--' }}</div>
+          <div><strong>Start Date:</strong> {{ item.startDate || '--' }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+}

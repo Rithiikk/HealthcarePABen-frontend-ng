@@ -1,0 +1,51 @@
+
+<div class="eoc-container">
+
+  <div class="page-heading">
+    Search for an EOC
+  </div>
+
+  <div class="search-type-section">
+
+    <mat-radio-group
+      class="search-type-group"
+      [value]="selectedSearchType"
+      (change)="selectSearchType($event.value)">
+
+      <mat-radio-button value="fully-created">
+        Fully Created EOCs
+      </mat-radio-button>
+
+      <mat-radio-button value="historical" disabled>
+        Historical PAs (Pre-PAHub)
+      </mat-radio-button>
+
+    </mat-radio-group>
+
+  </div>
+
+  @if (selectedSearchType === 'fully-created') {
+    <app-search-criteria
+  (searchRequested)="onSearch($event)">
+</app-search-criteria>
+  }
+
+</div>
+
+@if (isLoading) {
+  <p class="search-status">Loading results...</p>
+}
+
+@if (errorMessage) {
+  <p class="search-status search-error" role="alert">{{ errorMessage }}</p>
+}
+
+@if (showResults) {
+  <app-search-results
+    [searchType]="currentSearchType"
+    [results]="searchResults"
+    [eocDetails]="eocDetails"
+    [clientResults]="clientResults"
+    [prescriberResults]="prescriberResults">
+  </app-search-results>
+}

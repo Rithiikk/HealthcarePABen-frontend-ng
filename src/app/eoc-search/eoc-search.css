@@ -1,0 +1,52 @@
+.eoc-container {
+  width: 100%;
+  border: 1px solid #b7c9db;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.page-heading {
+  background-color: #c5dcf5;
+  color: #303f70;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #a9c5e2;
+}
+
+.search-type-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.search-status {
+  padding: 12px;
+  margin: 12px;
+  border: 1px solid #b7c9db;
+  background: #f5f9fd;
+}
+
+.search-error {
+  border-color: #c62828;
+  color: #b71c1c;
+  background: #ffebee;
+}
+
+.search-type-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Angular Material radio styling */
+::ng-deep .mat-mdc-radio-button .mdc-form-field {
+  font-size: 12px;
+}
+
+::ng-deep .mat-mdc-radio-button.mat-mdc-radio-checked
+.mdc-label {
+  color: #254b85;
+  font-weight: 600;
+}

@@ -1,0 +1,244 @@
+
+<div class="search-section">
+
+  <div class="instruction-bar">
+    Search for EOCs using one of the below options:
+  </div>
+
+  <p class="required-note">* Required Field.</p>
+
+  <p class="patient-note">
+    This search will also return faxes with the Patient tagged.
+  </p>
+
+  <!-- Date range -->
+  <div class="date-filter">
+
+    <span class="date-label">Start Date Between:</span>
+
+    <label>From:</label>
+    <mat-form-field appearance="outline" class="date-field">
+      <input matInput [matDatepicker]="fromPicker" [(ngModel)]="dateFrom" placeholder="mm/dd/yyyy">
+      <mat-datepicker-toggle matIconSuffix [for]="fromPicker">
+      </mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <label>To:</label>
+    <mat-form-field appearance="outline" class="date-field">
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="dateTo" placeholder="mm/dd/yyyy">
+      <mat-datepicker-toggle matIconSuffix [for]="toPicker">
+      </mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+  </div>
+
+  <!-- Search options -->
+  <mat-radio-group
+    class="criteria-options"
+    [value]="selectedCriteria"
+    (change)="selectCriteria($event.value)">
+
+    <mat-radio-button value="eoc-id">By EOC ID</mat-radio-button>
+    <mat-radio-button value="patient">By Patient</mat-radio-button>
+    <mat-radio-button value="client">By Client</mat-radio-button>
+    <mat-radio-button value="prescriber">By Prescriber</mat-radio-button>
+  </mat-radio-group>
+
+  <!-- EOC ID -->
+ @if (selectedCriteria === 'eoc-id') {
+
+  <div class="search-panel eoc-id-search-panel">
+
+    <div class="field-group eoc-id-field">
+      <label>EOC ID: <span>*</span></label>
+
+      <input
+        matInput
+        placeholder="Enter EOC ID"
+        [(ngModel)]="eocId">
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="searchByEocId()">
+      Search
+    </button>
+
+  </div>
+
+}
+  <!-- Patient search -->
+  @if (selectedCriteria === 'patient') {
+
+    <div class="patient-search-grid">
+
+      <!-- Member ID -->
+      <div class="search-panel">
+
+        <div class="field-group">
+          <label>Member ID: <span>*</span></label>
+          <input matInput [(ngModel)]="memberId">
+        </div>
+
+        <button mat-raised-button color="primary"
+          (click)="searchByPatient('member-id')">
+          Search
+        </button>
+      </div>
+
+      <!-- MBI/HICN -->
+      <div class="search-panel">
+
+        <div class="field-group">
+          <label>MBI/HICN: <span>*</span></label>
+          <input matInput [(ngModel)]="mbiHicn">
+        </div>
+
+        <button mat-raised-button color="primary"
+          (click)="searchByPatient('mbi-hicn')">
+          Search
+        </button>
+
+      </div>
+
+      <!-- DOB and Last Name -->
+      <div class="search-panel">
+
+        <div class="field-group">
+          <label>DOB: <span>*</span></label>
+
+          <mat-form-field appearance="outline" class="patient-date-field">
+            <input matInput
+              [matDatepicker]="dobPicker"
+              [(ngModel)]="dob"
+              placeholder="mm/dd/yyyy">
+
+            <mat-datepicker-toggle matIconSuffix [for]="dobPicker">
+            </mat-datepicker-toggle>
+
+            <mat-datepicker #dobPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <span class="and-label">AND</span>
+
+        <div class="field-group">
+          <label>Last Name: <span>*</span></label>
+          <input matInput [(ngModel)]="lastName">
+        </div>
+
+        <button mat-raised-button color="primary"
+          (click)="searchByPatient('dob-last-name')">
+          Search
+      </button>
+
+      </div>
+
+      <!-- First Name and Last Name -->
+      <div class="search-panel">
+
+        <div class="field-group">
+          <label>First Name: <span>*</span></label>
+          <input matInput [(ngModel)]="firstName">
+        </div>
+
+        <span class="and-label">AND</span>
+
+        <div class="field-group">
+          <label>Last Name: <span>*</span></label>
+          <input matInput [(ngModel)]="lastName">
+        </div>
+
+        <button mat-raised-button color="primary"
+          (click)="searchByPatient('first-last-name')">
+          Search
+        </button>
+      </div>
+
+    </div>
+  }
+
+  @if (selectedCriteria === 'client') {
+    <div class="search-panel client-search-panel">
+      <div class="field-group">
+        <label>Select Client: <span>*</span></label>
+        <mat-form-field appearance="outline" class="client-select-field">
+          <mat-select [(ngModel)]="clientName">
+            <mat-option value="8499- Western NY Essential Plan">8499- Western NY Essential Plan</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="field-group group-field">
+        <label>Group Number:</label>
+        <input matInput [(ngModel)]="groupNumber">
+      </div>
+      <button mat-raised-button color="primary" (click)="searchByClient()">
+        Search
+      </button>
+    </div>
+  }
+
+  @if (selectedCriteria === 'prescriber') {
+    <div class="prescriber-search-grid">
+      <div class="search-panel prescriber-row">
+        <div class="field-group">
+          <label>DEA Number: <span>*</span></label>
+          <input matInput [(ngModel)]="deaNumber">
+        </div>
+        <button mat-raised-button color="primary" (click)="searchByPrescriber()">
+          Search
+        </button>
+      </div>
+
+      <div class="search-panel prescriber-row">
+        <div class="field-group">
+          <label>NPI Number: <span>*</span></label>
+          <input matInput [(ngModel)]="npiNumber">
+        </div>
+        <button mat-raised-button color="primary" (click)="searchByPrescriber()">
+          Search
+        </button>
+      </div>
+
+      <div class="search-panel prescriber-row">
+        <div class="field-group">
+          <label>State License ID: <span>*</span></label>
+          <input matInput [(ngModel)]="stateLicenseId">
+        </div>
+        <button mat-raised-button color="primary" (click)="searchByPrescriber()">
+          Search
+        </button>
+      </div>
+
+      <div class="search-panel prescriber-row prescriber-combined">
+        <div class="field-group">
+          <label>Last Name: <span>*</span></label>
+          <input matInput [(ngModel)]="lastName">
+        </div>
+        <span class="and-label">AND</span>
+        <div class="field-group state-group">
+          <label>Select State: <span>*</span></label>
+          <mat-form-field appearance="outline" class="state-field" subscriptSizing="dynamic">
+            <mat-select [(ngModel)]="state">
+              <mat-option value="New York">New York</mat-option>
+              <mat-option value="Massachusetts">Massachusetts</mat-option>
+              <mat-option value="Texas">Texas</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="field-group zip-group">
+          <label>Zip:</label>
+          <input class="zip-field" matInput [(ngModel)]="zip">
+        </div>
+        <button mat-raised-button color="primary" (click)="searchByPrescriber()">
+          Search
+        </button>
+      </div>
+    </div>
+  }
+
+
+</div>

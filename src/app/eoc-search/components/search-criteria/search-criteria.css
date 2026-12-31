@@ -1,0 +1,236 @@
+
+.search-section {
+  padding: 15px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  color: #4b087d;
+}
+
+.instruction-bar {
+  background: #fff18a;
+  border: 1px solid #eadb65;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required-note {
+  color: #e00046;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.patient-note {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 10px 8px;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 15px;
+}
+
+.date-label {
+  background: #43acd5;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+
+.date-field {
+  width: 150px;
+}
+
+.criteria-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 10px 0 22px;
+}
+
+.patient-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 28px;
+}
+
+.search-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #e8f2fa;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.eoc-id-search-panel {
+  box-sizing: border-box;
+  width: min(100%, 580px);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.eoc-id-field {
+  flex: 0 1 420px;
+  max-width: 420px;
+}
+
+.field-group label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.field-group label span {
+  color: #e00046;
+}
+
+.field-group input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+}
+
+.search-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 104px;
+  height: 38px;
+  padding: 0 14px;
+  background: #3ca8d7;
+  color: white;
+  white-space: nowrap;
+}
+
+.and-label {
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 20px;
+}
+
+.info-icon {
+  color: #51008b;
+  cursor: pointer;
+}
+
+.patient-date-field {
+  width: 100%;
+}
+
+.prescriber-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+
+.prescriber-row {
+  min-height: 68px;
+}
+
+.prescriber-combined {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) auto minmax(190px, 1fr) minmax(130px, 0.7fr) auto;
+  align-items: end;
+}
+
+.prescriber-combined .field-group {
+  flex: initial;
+  min-width: 0;
+}
+
+.prescriber-combined .and-label {
+  margin: 0 0 18px;
+}
+
+.state-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.zip-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.prescriber-combined .mat-mdc-form-field {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.client-select-field {
+  width: 300px;
+}
+
+.client-search-panel {
+  max-width: 850px;
+}
+
+.group-field {
+  max-width: 220px;
+}
+
+@media (max-width: 900px) {
+  .prescriber-search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prescriber-combined {
+    grid-column: auto;
+    grid-template-columns: minmax(120px, 1fr) auto minmax(160px, 1fr);
+  }
+
+  .prescriber-combined .zip-group {
+    grid-column: 1 / 3;
+  }
+
+  .prescriber-combined > button {
+    grid-column: 3;
+  }
+
+  .client-select-field,
+  .state-field {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .prescriber-combined {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prescriber-combined .and-label,
+  .prescriber-combined .zip-group,
+  .prescriber-combined > button {
+    grid-column: 1;
+  }
+
+  .prescriber-combined .and-label {
+    margin: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .patient-search-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
