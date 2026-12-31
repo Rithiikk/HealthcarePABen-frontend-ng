@@ -1,9 +1,9 @@
 import { Component, OnInit, signal } from '@angular/core';
-
+import { QuickLinksComponent } from '../quickLink/quick-links';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [],
+  imports: [QuickLinksComponent],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
